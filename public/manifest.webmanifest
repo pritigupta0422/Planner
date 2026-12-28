@@ -1,0 +1,25 @@
+{
+  "name": "Project Me — Your Cutest Life Planner",
+  "short_name": "Project Me",
+  "description": "An aesthetic, local-first personal life planner for your goals, habits, mood, and future self.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#3d2a39",
+  "theme_color": "#4b3546",
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

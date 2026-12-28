@@ -1,5 +1,4 @@
 import React from 'react';
-import { Sparkles } from 'lucide-react';
 
 export default function LoadingScreen({ fading }) {
   return (
@@ -24,8 +23,8 @@ export default function LoadingScreen({ fading }) {
       <div
         style={{
           position: 'relative',
-          width: 68,
-          height: 68,
+          width: 76,
+          height: 76,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -41,7 +40,11 @@ export default function LoadingScreen({ fading }) {
             animation: 'appleSpin 0.9s cubic-bezier(0.55, 0.15, 0.45, 0.85) infinite',
           }}
         />
-        <Sparkles size={22} color="var(--accent)" />
+        <img
+          src="/logo.svg"
+          alt=""
+          style={{ width: 48, height: 48, borderRadius: 12, boxShadow: '0 6px 20px rgba(0,0,0,0.3)' }}
+        />
       </div>
 
       <div style={{ textAlign: 'center' }}>

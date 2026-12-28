@@ -37,6 +37,7 @@ import FutureSelfTab from './components/FutureSelfTab';
 import MyWorldTab from './components/MyWorldTab';
 import MonthlyResetTab from './components/MonthlyResetTab';
 import LoadingScreen from './components/LoadingScreen';
+import InstallAppPopup from './components/InstallAppPopup';
 
 const STORAGE_KEY = 'project_me_planner_v2';
 
@@ -112,6 +113,14 @@ export default function App() {
   const [showThemeModal, setShowThemeModal] = useState(false);
   const [showFutureWhisper, setShowFutureWhisper] = useState(true);
   const [bootPhase, setBootPhase] = useState('loading'); // 'loading' | 'fading' | 'done'
+  const [deferredPrompt, setDeferredPrompt] = useState(null);
+  const [showInstallPopup, setShowInstallPopup] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    const isStandalone =
+      window.matchMedia?.('(display-mode: standalone)').matches ||
+      window.navigator?.standalone === true;
+    return !isStandalone;
+  });
 
   useEffect(() => {
     const t1 = setTimeout(() => setBootPhase('fading'), 450);
@@ -119,6 +128,23 @@ export default function App() {
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);
+    };
+  }, []);
+
+  useEffect(() => {
+    const onBeforeInstall = (e) => {
+      e.preventDefault();
+      setDeferredPrompt(e);
+    };
+    const onInstalled = () => {
+      setDeferredPrompt(null);
+      setShowInstallPopup(false);
+    };
+    window.addEventListener('beforeinstallprompt', onBeforeInstall);
+    window.addEventListener('appinstalled', onInstalled);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', onBeforeInstall);
+      window.removeEventListener('appinstalled', onInstalled);
     };
   }, []);
 
@@ -478,6 +504,13 @@ export default function App() {
     return (
       <>
         {bootPhase !== 'done' && <LoadingScreen fading={bootPhase === 'fading'} />}
+        {bootPhase === 'done' && showInstallPopup && (
+          <InstallAppPopup
+            deferredPrompt={deferredPrompt}
+            onInstalled={() => setShowInstallPopup(false)}
+            onClose={() => setShowInstallPopup(false)}
+          />
+        )}
         <CosmicIntro
           onBegin={() => setScreen('onboarding')}
           onSkipToApp={() => setScreen('app')}
@@ -490,6 +523,13 @@ export default function App() {
     return (
       <>
         {bootPhase !== 'done' && <LoadingScreen fading={bootPhase === 'fading'} />}
+        {bootPhase === 'done' && showInstallPopup && (
+          <InstallAppPopup
+            deferredPrompt={deferredPrompt}
+            onInstalled={() => setShowInstallPopup(false)}
+            onClose={() => setShowInstallPopup(false)}
+          />
+        )}
         <OnboardingWizard
           themeId={themeId}
           onSelectTheme={setThemeId}
@@ -503,26 +543,27 @@ export default function App() {
   return (
     <div className="app-shell">
       {bootPhase !== 'done' && <LoadingScreen fading={bootPhase === 'fading'} />}
+      {bootPhase === 'done' && showInstallPopup && (
+        <InstallAppPopup
+          deferredPrompt={deferredPrompt}
+          onInstalled={() => setShowInstallPopup(false)}
+          onClose={() => setShowInstallPopup(false)}
+        />
+      )}
       {/* Left Sidebar Rail (Desktop) / Top Header + Floating Dock (Mobile) */}
       <aside className="sidebar">
         <div className="sidebar-brand">
-          <div
+          <img
+            src="/logo.svg"
+            alt="Project Me"
             style={{
               width: 34,
               height: 34,
-              borderRadius: '50%',
-              background: 'var(--accent-soft)',
-              border: '1px solid var(--border-strong)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: 'var(--accent)',
+              borderRadius: 10,
+              boxShadow: '0 4px 12px rgba(0,0,0,0.25)',
               flexShrink: 0,
             }}
-            title="Project Me"
-          >
-            <Sparkles size={15} />
-          </div>
+          />
           <span className="sidebar-brand-title">Project Me</span>
         </div>
 
@@ -793,7 +834,17 @@ export default function App() {
                 borderTop: '1px solid var(--border)',
               }}
             >
-              <div style={{ display: 'flex', gap: 8 }}>
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                <button
+                  className="pill-btn pill-btn-ghost"
+                  style={{ fontSize: 12, padding: '8px 12px' }}
+                  onClick={() => {
+                    setShowThemeModal(false);
+                    setShowInstallPopup(true);
+                  }}
+                >
+                  <Sparkles size={13} /> Install Web App
+                </button>
                 <button
                   className="pill-btn pill-btn-ghost"
                   style={{ fontSize: 12, padding: '8px 12px' }}
