@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3d2a39" />
+      <stop offset="50%" stop-color="#5e4458" />
+      <stop offset="100%" stop-color="#2e1f2b" />
+    </linearGradient>
+    <radialGradient id="glow1" cx="20%" cy="25%" r="55%">
+      <stop offset="0%" stop-color="#e9c8d6" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#e9c8d6" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glow2" cx="82%" cy="75%" r="50%">
+      <stop offset="0%" stop-color="#f0d5b8" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#f0d5b8" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="orb" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#faf3f6" stop-opacity="0.2" />
+      <stop offset="65%" stop-color="#e9c8d6" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#e9c8d6" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="340" rx="24" fill="url(#bg)" />
+  <rect width="1200" height="340" rx="24" fill="url(#glow1)" />
+  <rect width="1200" height="340" rx="24" fill="url(#glow2)" />
+
+  <!-- Subtle stars -->
+  <circle cx="140" cy="70" r="1.8" fill="#faf3f6" opacity="0.55" />
+  <circle cx="240" cy="260" r="1.4" fill="#e9c8d6" opacity="0.45" />
+  <circle cx="380" cy="55" r="1.5" fill="#f0d5b8" opacity="0.5" />
+  <circle cx="960" cy="68" r="2" fill="#faf3f6" opacity="0.55" />
+  <circle cx="1070" cy="240" r="1.6" fill="#e9c8d6" opacity="0.5" />
+  <circle cx="840" cy="285" r="1.4" fill="#f0d5b8" opacity="0.4" />
+
+  <!-- Mandala Ring -->
+  <g transform="translate(960, 170)">
+    <circle r="110" fill="url(#orb)" />
+    <circle r="86" fill="none" stroke="#e9c8d6" stroke-opacity="0.35" stroke-width="1.2" />
+    <circle r="50" fill="none" stroke="#e9c8d6" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="3 4" />
+    <line x1="-86" y1="0" x2="86" y2="0" stroke="#e9c8d6" stroke-opacity="0.18" stroke-width="1" />
+    <line x1="-43" y1="-74.5" x2="43" y2="74.5" stroke="#e9c8d6" stroke-opacity="0.18" stroke-width="1" />
+    <line x1="43" y1="-74.5" x2="-43" y2="74.5" stroke="#e9c8d6" stroke-opacity="0.18" stroke-width="1" />
+    <circle r="5" fill="#e9c8d6" />
+  </g>
+
+  <!-- Typography -->
+  <text x="88" y="102" fill="#e9c8d6" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" letter-spacing="4">
+    PROJECT ME · PERSONAL LIFE PLANNER
+  </text>
+  <text x="88" y="172" fill="#faf3f6" font-family="Georgia, 'Times New Roman', serif" font-size="52" font-weight="500">
+    Your Cutest Life Planner
+  </text>
+  <text x="88" y="218" fill="#e9c8d6" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="22" opacity="0.92">
+    “She's becoming everything she once dreamed of. Keep going, sweetheart.”
+  </text>
+  <text x="88" y="268" fill="#faf3f6" fill-opacity="0.7" font-family="system-ui, -apple-system, sans-serif" font-size="14">
+    Cosmic intro · 6 aesthetic palettes · Real-data tracking · My Future Self · Self-Care Bingo · Monthly Reset
+  </text>
+</svg>
