@@ -9,14 +9,14 @@
 
 <br />
 
-[![Live on Vercel](https://img.shields.io/badge/Vercel-cuteplanner-f0d5b8?style=for-the-badge&logo=vercel&logoColor=2e1f2b&labelColor=3d2a39)](https://vercel.com/priti-gupta-s-projects/cuteplanner)
+[![Live Website](https://img.shields.io/badge/Live_Website-cuteplanner-f0d5b8?style=for-the-badge&logo=vercel&logoColor=2e1f2b&labelColor=3d2a39)](https://cuteplanner-three.vercel.app/)
 [![React](https://img.shields.io/badge/React-19-e9c8d6?style=for-the-badge&logo=react&logoColor=2e1f2b&labelColor=3d2a39)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-8-f0d5b8?style=for-the-badge&logo=vite&logoColor=2e1f2b&labelColor=3d2a39)](https://vite.dev/)
 [![PWA Ready](https://img.shields.io/badge/PWA-Installable-d8b4e2?style=for-the-badge&labelColor=3d2a39)](#install-as-a-web-app-pwa)
 [![Themes](https://img.shields.io/badge/Palettes-6_Themes-b8d8d0?style=for-the-badge&labelColor=3d2a39)](#6-aesthetic-palettes)
 
 <p>
-  <strong>Vercel Project:</strong> <a href="https://vercel.com/priti-gupta-s-projects/cuteplanner">vercel.com/priti-gupta-s-projects/cuteplanner</a>
+  <strong>Live Website:</strong> <a href="https://cuteplanner-three.vercel.app/">https://cuteplanner-three.vercel.app/</a>
 </p>
 
 <p>
@@ -132,5 +132,5 @@ vercel.json                   # Vercel SPA rewrites & PWA headers
 ---
 
 <div align="center">
-  <sub>Made gently for real-life planning · <a href="https://vercel.com/priti-gupta-s-projects/cuteplanner">Vercel Deployment</a> · Export or reset your data anytime from <b>Style → Export JSON</b>.</sub>
+  <sub>Made gently for real-life planning · <a href="https://cuteplanner-three.vercel.app/">Live Website</a> · Export or reset your data anytime from <b>Style → Export JSON</b>.</sub>
 </div>
