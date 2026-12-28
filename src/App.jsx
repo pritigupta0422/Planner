@@ -521,7 +521,7 @@ export default function App() {
           })}
         </nav>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 8, alignItems: 'center' }}>
+        <div className="sidebar-actions" style={{ display: 'flex', flexDirection: 'column', gap: 8, alignItems: 'center' }}>
           <button
             className="nav-item"
             onClick={() => setShowThemeModal(true)}
@@ -724,7 +724,7 @@ export default function App() {
               Switch your palette anytime
             </h3>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(105px, 1fr))', gap: 10 }}>
               {THEMES.map((t) => {
                 const active = t.id === themeId;
                 return (

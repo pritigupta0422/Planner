@@ -14,12 +14,12 @@ const WHEEL_ITEMS = [
 export default function CosmicIntro({ onBegin, onSkipToApp }) {
   const [stage, setStage] = useState('cloud'); // 'cloud' | 'vortex' | 'mandala'
 
-  // Deterministic pseudo-random positions for floating thoughts
+  // Deterministic pseudo-random positions for floating thoughts (clamped to avoid edge clipping)
   const thoughts = useMemo(() => {
     return FLOATING_THOUGHTS.map((text, i) => {
-      const seed1 = ((i * 73 + 19) % 86) + 7; // 7%..93%
-      const seed2 = ((i * 47 + 31) % 78) + 12; // 12%..90%
-      const size = 12 + (i % 5) * 2.5;
+      const seed1 = ((i * 73 + 19) % 72) + 14; // 14%..86%
+      const seed2 = ((i * 47 + 31) % 74) + 14; // 14%..88%
+      const size = 11.5 + (i % 4) * 2;
       const opacity = 0.48 + (i % 4) * 0.14;
       const delay = (i % 7) * 0.4;
       const angle = (i / FLOATING_THOUGHTS.length) * 360;
@@ -189,8 +189,8 @@ export default function CosmicIntro({ onBegin, onSkipToApp }) {
           <div
             style={{
               position: 'relative',
-              width: 290,
-              height: 290,
+              width: 'min(290px, 76vw)',
+              height: 'min(290px, 76vw)',
               borderRadius: '50%',
               background:
                 'radial-gradient(circle, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.05) 62%, transparent 72%)',
@@ -246,19 +246,18 @@ export default function CosmicIntro({ onBegin, onSkipToApp }) {
             {/* 6 Labels positioned around the wheel */}
             {WHEEL_ITEMS.map((item) => {
               const rad = (item.angle * Math.PI) / 180;
-              const r = 98;
-              const x = 145 + r * Math.cos(rad);
-              const y = 145 + r * Math.sin(rad);
+              const pctX = 50 + 34 * Math.cos(rad);
+              const pctY = 50 + 34 * Math.sin(rad);
               return (
                 <span
                   key={item.label}
                   className="serif"
                   style={{
                     position: 'absolute',
-                    left: x,
-                    top: y,
+                    left: `${pctX}%`,
+                    top: `${pctY}%`,
                     transform: 'translate(-50%, -50%)',
-                    fontSize: '18px',
+                    fontSize: 'clamp(15px, 3.8vw, 18px)',
                     fontWeight: 500,
                     color: 'var(--text-primary)',
                     letterSpacing: '0.02em',

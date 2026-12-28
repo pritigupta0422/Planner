@@ -290,14 +290,13 @@ export default function MyWorldTab({ data, onUpdateData }) {
             </button>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 10 }}>
+          <div className="bingo-grid">
             {bingoTiles.map((tile) => (
               <button
                 key={tile.id}
                 onClick={() => toggleBingo(tile.id)}
+                className="bingo-tile"
                 style={{
-                  minHeight: 84,
-                  padding: 12,
                   borderRadius: 14,
                   background: tile.done ? 'var(--accent-soft)' : 'rgba(0,0,0,0.14)',
                   border: tile.done ? '1.5px solid var(--accent)' : '1px solid var(--border)',
@@ -307,7 +306,6 @@ export default function MyWorldTab({ data, onUpdateData }) {
                   justifyContent: 'center',
                   textAlign: 'center',
                   gap: 6,
-                  fontSize: 12.5,
                   fontWeight: tile.done ? 600 : 400,
                   color: tile.done ? 'var(--text-primary)' : 'var(--text-secondary)',
                   transition: 'all 0.18s ease',
@@ -340,7 +338,7 @@ export default function MyWorldTab({ data, onUpdateData }) {
               <Plus size={14} /> Add win
             </button>
           </form>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 12 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(230px, 100%), 1fr))', gap: 12 }}>
             {proudOf.length === 0 ? (
               <p style={{ fontSize: 13, color: 'var(--text-muted)' }}>No wins saved yet — add your first one above!</p>
             ) : (
@@ -413,7 +411,7 @@ export default function MyWorldTab({ data, onUpdateData }) {
             <input className="input-glass" style={{ width: 110 }} type="number" placeholder="Total pages" value={bookPages} onChange={(e) => setBookPages(e.target.value)} />
             <button type="submit" className="pill-btn pill-btn-primary"><Plus size={14} /> Add book</button>
           </form>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: 12 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(230px, 100%), 1fr))', gap: 12 }}>
             {readingList.length === 0 ? (
               <p style={{ fontSize: 13, color: 'var(--text-muted)' }}>No books added yet.</p>
             ) : (

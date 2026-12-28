@@ -40,13 +40,13 @@ export default function TodoTab({
           </h1>
         </div>
 
-        <form onSubmit={handleCreateList} style={{ display: 'flex', gap: 8 }}>
+        <form onSubmit={handleCreateList} style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           <input
             className="input-glass"
             placeholder="New list name..."
             value={newListName}
             onChange={(e) => setNewListName(e.target.value)}
-            style={{ width: 170 }}
+            style={{ width: 170, maxWidth: '100%' }}
           />
           <button type="submit" className="pill-btn pill-btn-ghost">
             <FolderPlus size={14} /> Add list
@@ -57,7 +57,7 @@ export default function TodoTab({
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))',
           gap: 18,
         }}
       >

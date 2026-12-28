@@ -113,7 +113,7 @@ export default function OnboardingWizard({
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(98px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(105px, 1fr))',
               gap: 10,
               marginTop: 14,
             }}
