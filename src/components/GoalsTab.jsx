@@ -36,7 +36,7 @@ export default function GoalsTab({ data, onAddGoal, onToggleGoalStep, onAddGoalS
   const [newGoalSubtitle, setNewGoalSubtitle] = useState('');
   const [stepInputs, setStepInputs] = useState({});
 
-  const now = new Date();
+  const [now] = useState(() => new Date());
   const year = now.getFullYear();
   const startOfYear = new Date(year, 0, 1);
   const currentWeek = Math.min(52, Math.max(1, Math.ceil(((now - startOfYear) / 86400000 + 1) / 7)));

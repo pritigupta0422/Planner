@@ -27,7 +27,7 @@ export default function TodayTab({
   const [editingTitle, setEditingTitle] = useState('');
   const [showWrapped, setShowWrapped] = useState(false);
 
-  const now = new Date();
+  const [now] = useState(() => new Date());
   const dayNum = now.getDate();
   const monthName = now.toLocaleString('en-US', { month: 'long' }).toUpperCase();
   const weekdayName = now.toLocaleString('en-US', { weekday: 'long' }).toUpperCase();
@@ -203,23 +203,11 @@ export default function TodayTab({
           </div>
 
           {/* Quick Add Task Form */}
-          <form
-            onSubmit={handleAdd}
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              gap: 8,
-              marginBottom: 20,
-              padding: 12,
-              borderRadius: 14,
-              background: 'rgba(0,0,0,0.14)',
-              border: '1px solid var(--border)',
-            }}
-          >
+          <form onSubmit={handleAdd} className="today-add-form">
             <input
-              className="input-glass"
-              style={{ flex: '1 1 180px', background: 'transparent', border: 'none', padding: '6px 8px' }}
-              placeholder="Add something real you need to do today..."
+              className="input-glass today-add-form-title"
+              style={{ background: 'transparent', border: 'none', padding: '6px 8px', width: '100%' }}
+              placeholder="Add a task for today..."
               value={newTitle}
               onChange={(e) => setNewTitle(e.target.value)}
             />
@@ -245,12 +233,16 @@ export default function TodayTab({
             </select>
             <input
               className="input-glass"
-              style={{ width: 88, padding: '6px 10px', fontSize: 12 }}
+              style={{ width: 82, padding: '6px 10px', fontSize: 12 }}
               placeholder="Time"
               value={newTime}
               onChange={(e) => setNewTime(e.target.value)}
             />
-            <button type="submit" className="pill-btn pill-btn-primary" style={{ padding: '6px 14px', fontSize: 12 }}>
+            <button
+              type="submit"
+              className="pill-btn pill-btn-primary today-add-form-submit"
+              style={{ padding: '7px 14px', fontSize: 12 }}
+            >
               <Plus size={14} /> Add
             </button>
           </form>

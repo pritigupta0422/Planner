@@ -3,7 +3,7 @@ import { Check, Plus, RefreshCw, Sparkles } from 'lucide-react';
 import { DEFAULT_RESET_CHECKLIST } from '../data/initialData';
 
 export default function MonthlyResetTab({ data, onUpdateData }) {
-  const now = new Date();
+  const [now] = useState(() => new Date());
   const monthKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
   const monthLabel = now.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
 

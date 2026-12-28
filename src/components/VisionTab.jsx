@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Check, Sparkles } from 'lucide-react';
 import { getLast7Days, getTodayKey } from '../data/initialData';
 
@@ -36,7 +36,7 @@ function CircleRing({ percent, size = 56, stroke = 5, color = 'var(--accent)' })
 }
 
 export default function VisionTab({ data, onToggleHabit, onNavigate }) {
-  const now = new Date();
+  const [now] = useState(() => new Date());
   const year = now.getFullYear();
   const endOfYear = new Date(year, 11, 31);
   const daysLeft = Math.max(0, Math.ceil((endOfYear - now) / (1000 * 60 * 60 * 24)));
@@ -149,7 +149,7 @@ export default function VisionTab({ data, onToggleHabit, onNavigate }) {
           display: 'grid',
           gridTemplateColumns: 'minmax(0, 1fr) 265px',
           gap: 16,
-          alignItems: 'start',
+          alignItems: 'stretch',
         }}
         className="vision-layout"
       >

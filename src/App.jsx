@@ -36,6 +36,7 @@ import JournalTab from './components/JournalTab';
 import FutureSelfTab from './components/FutureSelfTab';
 import MyWorldTab from './components/MyWorldTab';
 import MonthlyResetTab from './components/MonthlyResetTab';
+import LoadingScreen from './components/LoadingScreen';
 
 const STORAGE_KEY = 'project_me_planner_v2';
 
@@ -110,6 +111,16 @@ export default function App() {
   const [data, setData] = useState(() => savedState?.data || createEmptyData());
   const [showThemeModal, setShowThemeModal] = useState(false);
   const [showFutureWhisper, setShowFutureWhisper] = useState(true);
+  const [bootPhase, setBootPhase] = useState('loading'); // 'loading' | 'fading' | 'done'
+
+  useEffect(() => {
+    const t1 = setTimeout(() => setBootPhase('fading'), 450);
+    const t2 = setTimeout(() => setBootPhase('done'), 900);
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+    };
+  }, []);
 
   const updateData = (updater) => {
     setData((prev) => {
@@ -465,43 +476,54 @@ export default function App() {
 
   if (screen === 'intro') {
     return (
-      <CosmicIntro
-        onBegin={() => setScreen('onboarding')}
-        onSkipToApp={() => setScreen('app')}
-      />
+      <>
+        {bootPhase !== 'done' && <LoadingScreen fading={bootPhase === 'fading'} />}
+        <CosmicIntro
+          onBegin={() => setScreen('onboarding')}
+          onSkipToApp={() => setScreen('app')}
+        />
+      </>
     );
   }
 
   if (screen === 'onboarding') {
     return (
-      <OnboardingWizard
-        themeId={themeId}
-        onSelectTheme={setThemeId}
-        onComplete={handleOnboardingComplete}
-        onLoadStartPack={handleLoadStartPack}
-      />
+      <>
+        {bootPhase !== 'done' && <LoadingScreen fading={bootPhase === 'fading'} />}
+        <OnboardingWizard
+          themeId={themeId}
+          onSelectTheme={setThemeId}
+          onComplete={handleOnboardingComplete}
+          onLoadStartPack={handleLoadStartPack}
+        />
+      </>
     );
   }
 
   return (
     <div className="app-shell">
-      {/* Left Sidebar Rail */}
+      {bootPhase !== 'done' && <LoadingScreen fading={bootPhase === 'fading'} />}
+      {/* Left Sidebar Rail (Desktop) / Top Header + Floating Dock (Mobile) */}
       <aside className="sidebar">
-        <div
-          style={{
-            width: 36,
-            height: 36,
-            borderRadius: '50%',
-            background: 'var(--accent-soft)',
-            border: '1px solid var(--border-strong)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            color: 'var(--accent)',
-          }}
-          title="Project Me"
-        >
-          <Sparkles size={16} />
+        <div className="sidebar-brand">
+          <div
+            style={{
+              width: 34,
+              height: 34,
+              borderRadius: '50%',
+              background: 'var(--accent-soft)',
+              border: '1px solid var(--border-strong)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: 'var(--accent)',
+              flexShrink: 0,
+            }}
+            title="Project Me"
+          >
+            <Sparkles size={15} />
+          </div>
+          <span className="sidebar-brand-title">Project Me</span>
         </div>
 
         <nav className="sidebar-nav">
@@ -521,7 +543,7 @@ export default function App() {
           })}
         </nav>
 
-        <div className="sidebar-actions" style={{ display: 'flex', flexDirection: 'column', gap: 8, alignItems: 'center' }}>
+        <div className="sidebar-actions">
           <button
             className="nav-item"
             onClick={() => setShowThemeModal(true)}

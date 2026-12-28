@@ -1,31 +1,32 @@
 :root {
   --font-serif: 'Cormorant Garamond', Georgia, serif;
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
 
   /* Default plum & champagne */
   --bg-gradient:
-    radial-gradient(circle at 18% 15%, rgba(168, 126, 153, 0.42) 0%, transparent 45%),
-    radial-gradient(circle at 82% 78%, rgba(214, 178, 165, 0.28) 0%, transparent 50%),
+    radial-gradient(circle at 18% 15%, rgba(168, 126, 153, 0.44) 0%, transparent 46%),
+    radial-gradient(circle at 82% 78%, rgba(214, 178, 165, 0.3) 0%, transparent 52%),
     linear-gradient(145deg, #4b3546 0%, #5e4458 45%, #3d2a39 100%);
-  --surface: rgba(255, 245, 250, 0.085);
-  --surface-hover: rgba(255, 245, 250, 0.13);
-  --surface-strong: rgba(255, 245, 250, 0.16);
-  --surface-sidebar: rgba(38, 25, 35, 0.42);
-  --border: rgba(255, 235, 244, 0.16);
-  --border-strong: rgba(255, 235, 244, 0.28);
-  --text-primary: #faf3f6;
-  --text-secondary: rgba(250, 243, 246, 0.72);
-  --text-muted: rgba(250, 243, 246, 0.48);
+  --surface: rgba(255, 245, 250, 0.09);
+  --surface-hover: rgba(255, 245, 250, 0.14);
+  --surface-strong: rgba(255, 245, 250, 0.18);
+  --surface-sidebar: rgba(34, 22, 31, 0.56);
+  --border: rgba(255, 238, 246, 0.17);
+  --border-strong: rgba(255, 238, 246, 0.32);
+  --text-primary: #faf4f7;
+  --text-secondary: rgba(250, 244, 247, 0.76);
+  --text-muted: rgba(250, 244, 247, 0.52);
   --accent: #e9c8d6;
-  --accent-soft: rgba(233, 200, 214, 0.2);
+  --accent-soft: rgba(233, 200, 214, 0.22);
   --accent-glow: rgba(233, 200, 214, 0.45);
-  --btn-bg: #f4e8ed;
+  --btn-bg: #f5eaf0;
   --btn-text: #352231;
   --chart-1: #e8c4d8;
   --chart-2: #d8b4e2;
   --chart-3: #f0d5b8;
   --chart-4: #b8d8d0;
   --chart-5: #f2b8c6;
+  --glass-shadow: 0 12px 36px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 
 * {
@@ -41,11 +42,13 @@ body,
   width: 100%;
   overflow-x: hidden;
   font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
   color: var(--text-primary);
   background: var(--bg-gradient);
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
-  transition: background 0.5s ease, color 0.3s ease;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background 0.55s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
 }
 
 button,
@@ -60,6 +63,15 @@ button {
   cursor: pointer;
   border: none;
   background: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 /* Custom subtle scrollbars */
@@ -87,13 +99,19 @@ button {
   font-style: italic;
 }
 
+/* Apple-inspired Liquid Glass Card */
 .glass-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 18px;
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+  border-radius: 22px;
+  backdrop-filter: blur(28px) saturate(165%);
+  -webkit-backdrop-filter: blur(28px) saturate(165%);
+  box-shadow: var(--glass-shadow);
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease;
 }
 
 .glass-card:hover {
@@ -105,29 +123,34 @@ button {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 10px 22px;
+  padding: 10px 20px;
   border-radius: 999px;
   font-size: 13px;
   font-weight: 500;
-  letter-spacing: 0.02em;
-  transition: all 0.2s ease;
+  letter-spacing: -0.01em;
+  transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pill-btn:active {
+  transform: scale(0.97);
 }
 
 .pill-btn-primary {
   background: var(--btn-bg);
   color: var(--btn-text);
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.55);
 }
 
 .pill-btn-primary:hover {
   transform: translateY(-1px);
-  box-shadow: 0 8px 28px var(--accent-glow);
+  box-shadow: 0 10px 28px var(--accent-glow);
 }
 
 .pill-btn-ghost {
   background: var(--surface);
   border: 1px solid var(--border);
   color: var(--text-primary);
+  backdrop-filter: blur(18px);
 }
 
 .pill-btn-ghost:hover {
@@ -138,7 +161,7 @@ button {
 .micro-label {
   font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
   color: var(--text-muted);
 }
@@ -164,16 +187,47 @@ button {
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(12px) scale(0.992);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes checkPop {
+  0% {
+    transform: scale(0.82);
+  }
+  55% {
+    transform: scale(1.14);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes appleSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes loaderFadeOut {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
   }
 }
 
 .fade-in-up {
-  animation: fadeInUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: fadeInUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 /* App Shell */
@@ -183,44 +237,63 @@ button {
   width: 100%;
 }
 
+/* Desktop Sidebar */
 .sidebar {
-  width: 84px;
+  width: 86px;
   flex-shrink: 0;
   background: var(--surface-sidebar);
   border-right: 1px solid var(--border);
-  backdrop-filter: blur(22px);
+  backdrop-filter: blur(30px) saturate(170%);
+  -webkit-backdrop-filter: blur(30px) saturate(170%);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: 22px 10px;
+  padding: 20px 10px;
   position: sticky;
   top: 0;
   height: 100vh;
-  z-index: 20;
+  z-index: 30;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sidebar-brand-title {
+  display: none;
 }
 
 .sidebar-nav {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   width: 100%;
   align-items: center;
 }
 
+.sidebar-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+}
+
 .nav-item {
-  width: 64px;
-  padding: 10px 4px;
-  border-radius: 14px;
+  width: 66px;
+  padding: 9px 4px;
+  border-radius: 16px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   color: var(--text-muted);
-  transition: all 0.2s ease;
+  transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
   font-size: 9px;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
@@ -229,64 +302,153 @@ button {
   background: var(--surface);
 }
 
+.nav-item:active {
+  transform: scale(0.95);
+}
+
 .nav-item.active {
   color: var(--text-primary);
   background: var(--surface-strong);
   border: 1px solid var(--border-strong);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
 .main-content {
   flex: 1;
-  padding: 28px 34px 42px;
+  min-width: 0;
+  padding: 28px 34px 48px;
   max-width: 1440px;
   margin: 0 auto;
   width: 100%;
 }
 
+/* Mobile & Tablet Apple-style Top Header + Floating Bottom Dock */
 @media (max-width: 860px) {
   .app-shell {
     flex-direction: column;
   }
+
   .sidebar {
     width: 100%;
-    height: auto;
+    height: 58px;
     flex-direction: row;
-    flex-wrap: nowrap;
-    gap: 8px;
-    padding: 8px 12px;
+    padding: 8px 16px;
     border-right: none;
     border-bottom: 1px solid var(--border);
+    justify-content: space-between;
+    /* Disable backdrop-filter on .sidebar so position:fixed .sidebar-nav anchors to viewport */
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(24, 16, 22, 0.88);
   }
+
+  .sidebar-brand-title {
+    display: inline-block;
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
   .sidebar-nav {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    z-index: 45;
+    width: auto;
     flex-direction: row;
     justify-content: flex-start;
     overflow-x: auto;
-    flex: 1 1 auto;
-    min-width: 0;
     gap: 4px;
+    padding: 6px 8px;
+    border-radius: 24px;
+    background: var(--surface-sidebar);
+    border: 1px solid var(--border-strong);
+    backdrop-filter: blur(32px) saturate(180%);
+    -webkit-backdrop-filter: blur(32px) saturate(180%);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22);
     scrollbar-width: none;
   }
+
   .sidebar-nav::-webkit-scrollbar {
     display: none;
   }
+
   .sidebar-actions {
-    flex-direction: row !important;
-    gap: 4px !important;
-    flex-shrink: 0;
+    flex-direction: row;
+    gap: 6px;
   }
+
+  .sidebar-actions .nav-item {
+    width: auto;
+    flex-direction: row;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 10px;
+  }
+
   .nav-item {
     width: auto;
+    min-width: 58px;
     flex-shrink: 0;
     white-space: nowrap;
     padding: 7px 10px;
+    border-radius: 16px;
     font-size: 8.5px;
   }
+
   .main-content {
-    padding: 16px 14px 32px;
+    padding: 16px 14px 96px;
   }
 }
 
+/* Custom Apple-like checkbox */
+.check-circle {
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  background: transparent;
+}
+
+.check-circle.checked {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--btn-text);
+  box-shadow: 0 0 12px var(--accent-glow);
+  animation: checkPop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.input-glass {
+  background: rgba(0, 0, 0, 0.16);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-glass::placeholder {
+  color: var(--text-muted);
+}
+
+.input-glass:focus {
+  border-color: var(--accent);
+  background: rgba(0, 0, 0, 0.24);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* Self-care Bingo responsive grid */
 .bingo-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -294,7 +456,7 @@ button {
 }
 
 .bingo-tile {
-  min-height: 84px;
+  min-height: 86px;
   padding: 12px;
   font-size: 12.5px;
 }
@@ -311,43 +473,39 @@ button {
   }
 }
 
-/* Custom checkbox */
-.check-circle {
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  border: 1.5px solid var(--border-strong);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  transition: all 0.2s ease;
-  background: transparent;
-}
-
-.check-circle.checked {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--btn-text);
-  box-shadow: 0 0 12px var(--accent-glow);
-}
-
-.input-glass {
-  background: rgba(0, 0, 0, 0.14);
+/* Today Quick-Add Form responsive layout */
+.today-add-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto auto;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.15);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 10px 14px;
-  font-size: 13px;
-  color: var(--text-primary);
-  outline: none;
-  transition: border-color 0.2s ease, background 0.2s ease;
+  align-items: center;
 }
 
-.input-glass::placeholder {
-  color: var(--text-muted);
+.today-add-form-title {
+  grid-column: 1 / -1;
 }
 
-.input-glass:focus {
-  border-color: var(--accent);
-  background: rgba(0, 0, 0, 0.22);
+@media (max-width: 680px) {
+  .today-add-form {
+    grid-template-columns: 1fr 1fr;
+  }
+  .today-add-form-title {
+    grid-column: 1 / -1;
+  }
+  .today-add-form-submit {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
